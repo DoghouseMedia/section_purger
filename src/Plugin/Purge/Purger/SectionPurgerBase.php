@@ -84,7 +84,7 @@ abstract class SectionPurgerBase extends PurgerBase implements PurgerInterface {
    * @param string $exp
    *   The ban expression.
    */
-  public function sendReq(Invalidation $invalidation, $uri, array $opt, $exp) {
+  public function sendReq(InvalidationInterface $invalidation, $uri, array $opt, $exp) {
     // The banExpression is sent as a parameter in the URL,
     // so things like ampersands, asterisks,
     // question marks, etc will break the parse.
@@ -319,7 +319,7 @@ abstract class SectionPurgerBase extends PurgerBase implements PurgerInterface {
       // Replace * with .* (for actual Varnish regex)
         '\\\$1', '.*',
       ];
-      $exp = 'req.http.X-Forwarded-Proto == "' . $parse['scheme'] . '" && ' . '" && req.http.host == "' . $parse['host'] . '" && req.url ~ "^';
+      $exp = 'req.http.X-Forwarded-Proto == "' . $parse['scheme'] . '" && req.http.host == "' . $parse['host'] . '" && req.url ~ "^';
       $exp .= preg_replace($patterns, $replace, substr($parse['path'], 1) . $parse['query'] . $parse['fragment']);
       $exp .= '$"';
       $this->logger->debug("[URL] expression `" . $invalidation->getExpression() . "` was replaced to be: `" . $exp . "`");

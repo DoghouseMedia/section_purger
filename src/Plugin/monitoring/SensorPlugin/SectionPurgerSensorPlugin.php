@@ -111,7 +111,7 @@ class SectionPurgerSensorPlugin extends SensorPluginBase implements SensorPlugin
   protected function getOptions(SectionPurgerSettings $settings) {
     $opt = [
       'auth' => [$settings->username, $this->keyRepository->getKey($settings->password)->getKeyValue()],
-      'connect_timeout' => $settings->connect_timeout,
+      'connect_timeout' => $settings->connectTimeout,
       'timeout' => $settings->timeout,
     ];
 
