@@ -212,7 +212,7 @@ abstract class SectionPurgerFormBase extends PurgerConfigFormBase {
     ];
     for ($i = 0; $i < $form_state->get('headers_items_count'); $i++) {
       if (!isset($form['headers']['headers'][$i])) {
-        $header = isset($settings->headers[$i]) ??
+        $header = $settings->headers[$i] ??
           [
             'field' => 'Section-Cache-Tags',
             'value' => '[invalidation:expression]',
@@ -372,7 +372,7 @@ abstract class SectionPurgerFormBase extends PurgerConfigFormBase {
     if (!is_null($submitted_headers = $form_state->getValue('headers'))) {
       $headers = [];
       foreach ($submitted_headers as $header) {
-        if (strlen($header['field'] && strlen($header['value']))) {
+        if (strlen($header['field']) && strlen($header['value'])) {
           $headers[] = $header;
         }
       }

@@ -131,7 +131,7 @@ class SectionPurger extends SectionPurgerBase implements PurgerInterface {
       'regex'        => 'invalidateRegex',
       'raw'          => 'invalidateRawExpression',
     ];
-    return isset($methods[$type]) ?? 'invalidate';
+    return $methods[$type] ?? 'invalidate';
   }
 
 }
